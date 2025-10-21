@@ -1,0 +1,49 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CMD.Hackathon.Api", "CMD.Hackathon.Api\CMD.Hackathon.Api.csproj", "{E6F06E1A-A55E-40D2-96C7-35F538C20FCD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CMD.Hackathon.Application", "CMD.Hackathon.Application\CMD.Hackathon.Application.csproj", "{215EFA1B-F1CD-4251-96DE-4B42C00CA8D9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CMD.Hackathon.Tests", "CMD.Hackathon.Tests\CMD.Hackathon.Tests.csproj", "{18693030-3E19-4DDA-8C71-A23C7F0027E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CMD.Hackathon.Domain", "CMD.Hackathon.Domain\CMD.Hackathon.Domain.csproj", "{3020E861-27FC-4AF6-9E40-87C992F67334}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CMD.Hackathon.Infrastructure", "CMD.Hackathon.Infrastructure\CMD.Hackathon.Infrastructure.csproj", "{D70127E3-378D-4562-9FAE-A65508481D23}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E6F06E1A-A55E-40D2-96C7-35F538C20FCD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E6F06E1A-A55E-40D2-96C7-35F538C20FCD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E6F06E1A-A55E-40D2-96C7-35F538C20FCD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E6F06E1A-A55E-40D2-96C7-35F538C20FCD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{215EFA1B-F1CD-4251-96DE-4B42C00CA8D9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{215EFA1B-F1CD-4251-96DE-4B42C00CA8D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{215EFA1B-F1CD-4251-96DE-4B42C00CA8D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{215EFA1B-F1CD-4251-96DE-4B42C00CA8D9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{18693030-3E19-4DDA-8C71-A23C7F0027E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{18693030-3E19-4DDA-8C71-A23C7F0027E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{18693030-3E19-4DDA-8C71-A23C7F0027E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{18693030-3E19-4DDA-8C71-A23C7F0027E8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3020E861-27FC-4AF6-9E40-87C992F67334}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3020E861-27FC-4AF6-9E40-87C992F67334}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3020E861-27FC-4AF6-9E40-87C992F67334}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3020E861-27FC-4AF6-9E40-87C992F67334}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D70127E3-378D-4562-9FAE-A65508481D23}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D70127E3-378D-4562-9FAE-A65508481D23}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D70127E3-378D-4562-9FAE-A65508481D23}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D70127E3-378D-4562-9FAE-A65508481D23}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E30F5BE1-5E41-4E6F-9A2E-83D68F571F0E}
+	EndGlobalSection
+EndGlobal
