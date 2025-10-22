@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "7YmiNh1ZLFI=",
+  "dgSpecHash": "xcuRNiatO+w=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Praveen.Kumar\\OneDrive - Consilio\\Documents\\Projects\\CMD.Hackathon\\CMD.Hackathon.Api\\CMD.Hackathon.Api.csproj",
+  "projectFilePath": "C:\\Users\\Praveen.Kumar\\OneDrive - Consilio\\Documents\\Projects\\New folder\\CMD.Hackathon\\CMD.Hackathon.Api\\CMD.Hackathon.Api.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Praveen.Kumar\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
     "C:\\Users\\Praveen.Kumar\\.nuget\\packages\\automapper.extensions.microsoft.dependencyinjection\\12.0.1\\automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",

@@ -6,5 +6,7 @@ namespace CMD.Hackathon.Application.Interfaces
     {
         Task<AppointmentResponseDTO> ScheduleAsync(AppointmentRequestDTO dto);
         Task<List<AppointmentResponseDTO>> GetAppointmentsAsync();
+        Task<AppointmentResponseDTO?> GetByIdAsync(Guid id); // optional for GET /{id}
+
     }
 }

@@ -11,8 +11,8 @@ namespace CMD.Hackathon.Application.DTO
         public Guid AppointmentId { get; set; }
         public string PatientName { get; set; } = null!;
         public int Age { get; set; }
-        public string DoctorName { get; set; } = null!;
-        public string ClinicName { get; set; } = null!;
+        public DoctorDTO? Doctor { get; set; }    // nested
+        public ClinicDTO? Clinic { get; set; }    // nested
         public DateTime DateTime { get; set; }
         public string Reason { get; set; } = null!;
     }

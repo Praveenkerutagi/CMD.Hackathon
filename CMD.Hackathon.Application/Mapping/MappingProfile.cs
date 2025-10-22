@@ -13,15 +13,20 @@ namespace CMD.Hackathon.Application.Mapping
     {
         public MappingProfile()
         {
+            // Request -> Entity
             CreateMap<AppointmentRequestDTO, Appointment>()
-                // Age, Id and DateTime are handled in service
                 .ForMember(d => d.Id, opt => opt.Ignore())
                 .ForMember(d => d.Age, opt => opt.Ignore());
 
+            // Entity -> Response (Doctor/Clinic nested handled in service or map)
             CreateMap<Appointment, AppointmentResponseDTO>()
                 .ForMember(dest => dest.AppointmentId, opt => opt.MapFrom(src => src.Id))
-                .ForMember(dest => dest.DoctorName, opt => opt.Ignore()) // fill in service/repo layer
-                .ForMember(dest => dest.ClinicName, opt => opt.Ignore());
+                .ForMember(dest => dest.Doctor, opt => opt.Ignore()) // fill in service
+                .ForMember(dest => dest.Clinic, opt => opt.Ignore());
+
+            // Doctor & Clinic maps
+            CreateMap<Doctor, DoctorDTO>();
+            CreateMap<Clinic, ClinicDTO>();
         }
     }
 }

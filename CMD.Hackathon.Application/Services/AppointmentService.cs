@@ -31,22 +31,20 @@ namespace CMD.Hackathon.Application.Services
 
         public async Task<AppointmentResponseDTO> ScheduleAsync(AppointmentRequestDTO dto)
         {
+            // Validation
             if (dto.DateTime <= DateTime.UtcNow)
-                throw new ArgumentException("Cannot schedule appointment in the past or now.");
+                throw new ArgumentException("Appointment date/time must be in the future.");
 
-            // optional: check doctor exists and is active
             var doctor = await _doctorRepo.GetByIdAsync(dto.DoctorId)
                          ?? throw new ArgumentException("Doctor not found.");
-            if (!doctor.IsActive) throw new ArgumentException("Doctor not active.");
+            if (!doctor.IsActive) throw new ArgumentException("Doctor is not active.");
 
-            // optional: check clinic exists
             var clinic = await _clinicRepo.GetByIdAsync(dto.ClinicId)
-                        ?? throw new ArgumentException("Clinic not found.");
-            if (!clinic.IsActive) throw new ArgumentException("Clinic not active.");
+                         ?? throw new ArgumentException("Clinic not found.");
+            if (!clinic.IsActive) throw new ArgumentException("Clinic is not active.");
 
-            // check overlap
             var overlap = await _appointmentRepo.DoctorHasOverlapAsync(dto.DoctorId, dto.DateTime);
-            if (overlap) throw new ArgumentException("Doctor has an appointment at this time.");
+            if (overlap) throw new ArgumentException("Doctor already has an appointment at this time.");
 
             var appointment = _mapper.Map<Appointment>(dto);
             appointment.Id = Guid.NewGuid();
@@ -54,10 +52,10 @@ namespace CMD.Hackathon.Application.Services
 
             await _appointmentRepo.AddAsync(appointment);
 
-            // construct response with doctor & clinic names
+            // Compose response DTO including nested doctor/clinic info
             var response = _mapper.Map<AppointmentResponseDTO>(appointment);
-            response.DoctorName = doctor.Name;
-            response.ClinicName = clinic.Name;
+            response.Doctor = _mapper.Map<DoctorDTO>(doctor);
+            response.Clinic = _mapper.Map<ClinicDTO>(clinic);
 
             return response;
         }
@@ -66,19 +64,34 @@ namespace CMD.Hackathon.Application.Services
         {
             var appts = await _appointmentRepo.GetAllAsync();
 
-            // fetch doctors & clinics to map names
-            var doctors = (await _doctorRepo.GetAllAsync()).ToDictionary(d => d.Id, d => d.Name);
-            var clinics = (await _clinicRepo.GetAllAsync()).ToDictionary(c => c.Id, c => c.Name);
+            // load doctors and clinics to map nested info
+            var doctors = (await _doctorRepo.GetAllAsync()).ToDictionary(d => d.Id, d => d);
+            var clinics = (await _clinicRepo.GetAllAsync()).ToDictionary(c => c.Id, c => c);
 
-            var list = appts.Select(a =>
+            var results = appts.Select(a =>
             {
                 var dto = _mapper.Map<AppointmentResponseDTO>(a);
-                dto.DoctorName = doctors.TryGetValue(a.DoctorId, out var dn) ? dn : string.Empty;
-                dto.ClinicName = clinics.TryGetValue(a.ClinicId, out var cn) ? cn : string.Empty;
+                if (doctors.TryGetValue(a.DoctorId, out var dr)) dto.Doctor = _mapper.Map<DoctorDTO>(dr);
+                if (clinics.TryGetValue(a.ClinicId, out var cl)) dto.Clinic = _mapper.Map<ClinicDTO>(cl);
                 return dto;
             }).ToList();
 
-            return list;
+            return results;
+        }
+
+        public async Task<AppointmentResponseDTO?> GetByIdAsync(Guid id)
+        {
+            var appts = await _appointmentRepo.GetAllAsync();
+            var a = appts.FirstOrDefault(x => x.Id == id);
+            if (a == null) return null;
+
+            var doctor = await _doctorRepo.GetByIdAsync(a.DoctorId);
+            var clinic = await _clinicRepo.GetByIdAsync(a.ClinicId);
+
+            var dto = _mapper.Map<AppointmentResponseDTO>(a);
+            if (doctor != null) dto.Doctor = _mapper.Map<DoctorDTO>(doctor);
+            if (clinic != null) dto.Clinic = _mapper.Map<ClinicDTO>(clinic);
+            return dto;
         }
 
         private int CalculateAge(DateTime dob)

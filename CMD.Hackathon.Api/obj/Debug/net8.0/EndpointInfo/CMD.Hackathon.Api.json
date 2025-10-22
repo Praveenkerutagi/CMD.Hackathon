@@ -5,10 +5,10 @@
     "version": "1.0"
   },
   "paths": {
-    "/api/Appointment": {
+    "/api/Appointments": {
       "post": {
         "tags": [
-          "Appointment"
+          "Appointments"
         ],
         "requestBody": {
           "content": {
@@ -37,7 +37,30 @@
       },
       "get": {
         "tags": [
-          "Appointment"
+          "Appointments"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Appointments/{id}": {
+      "get": {
+        "tags": [
+          "Appointments"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
         ],
         "responses": {
           "200": {
@@ -89,11 +112,20 @@
   "components": {
     "schemas": {
       "AppointmentRequestDTO": {
+        "required": [
+          "clinicId",
+          "dateOfBirth",
+          "dateTime",
+          "doctorId",
+          "gender",
+          "patientName",
+          "reason"
+        ],
         "type": "object",
         "properties": {
           "patientName": {
-            "type": "string",
-            "nullable": true
+            "minLength": 1,
+            "type": "string"
           },
           "gender": {
             "$ref": "#/components/schemas/Gender"
@@ -115,8 +147,8 @@
             "format": "date-time"
           },
           "reason": {
-            "type": "string",
-            "nullable": true
+            "minLength": 1,
+            "type": "string"
           }
         },
         "additionalProperties": false

@@ -10,3 +10,15 @@ C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\CMD.Hackathon(leve
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\CMD.Hackathon(level1)\CMD.Hackathon.Domain\obj\Debug\net8.0\refint\CMD.Hackathon.Domain.dll
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\CMD.Hackathon(level1)\CMD.Hackathon.Domain\obj\Debug\net8.0\CMD.Hackathon.Domain.pdb
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\CMD.Hackathon(level1)\CMD.Hackathon.Domain\obj\Debug\net8.0\ref\CMD.Hackathon.Domain.dll
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Domain\bin\Debug\net8.0\CMD.Hackathon.Domain.deps.json
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Domain\bin\Debug\net8.0\CMD.Hackathon.Domain.dll
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Domain\bin\Debug\net8.0\CMD.Hackathon.Domain.pdb
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Domain\obj\Debug\net8.0\CMD.Hackathon.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Domain\obj\Debug\net8.0\CMD.Hackathon.Domain.AssemblyInfoInputs.cache
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Domain\obj\Debug\net8.0\CMD.Hackathon.Domain.AssemblyInfo.cs
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Domain\obj\Debug\net8.0\CMD.Hackathon.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Domain\obj\Debug\net8.0\CMD.Hackathon.Domain.sourcelink.json
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Domain\obj\Debug\net8.0\CMD.Hackathon.Domain.dll
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Domain\obj\Debug\net8.0\refint\CMD.Hackathon.Domain.dll
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Domain\obj\Debug\net8.0\CMD.Hackathon.Domain.pdb
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Domain\obj\Debug\net8.0\ref\CMD.Hackathon.Domain.dll

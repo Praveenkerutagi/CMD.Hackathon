@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "quUq4tJZSWc=",
+  "dgSpecHash": "LDIjE97ukRU=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Praveen.Kumar\\OneDrive - Consilio\\Documents\\Projects\\CMD.Hackathon\\CMD.Hackathon.Tests\\CMD.Hackathon.Tests.csproj",
+  "projectFilePath": "C:\\Users\\Praveen.Kumar\\OneDrive - Consilio\\Documents\\Projects\\New folder\\CMD.Hackathon\\CMD.Hackathon.Tests\\CMD.Hackathon.Tests.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Praveen.Kumar\\.nuget\\packages\\coverlet.collector\\6.0.0\\coverlet.collector.6.0.0.nupkg.sha512",
     "C:\\Users\\Praveen.Kumar\\.nuget\\packages\\microsoft.codecoverage\\17.8.0\\microsoft.codecoverage.17.8.0.nupkg.sha512",
