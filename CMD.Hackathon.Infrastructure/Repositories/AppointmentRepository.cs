@@ -26,11 +26,14 @@ namespace CMD.Hackathon.Infrastructure.Repositories
             return await _db.Appointments.AsNoTracking().ToListAsync();
         }
 
+       
         public async Task<bool> DoctorHasOverlapAsync(Guid doctorId, DateTime dateTime)
         {
-            // very simple overlap check: same doctor same exact datetime
-            return await _db.Appointments
-                .AnyAsync(a => a.DoctorId == doctorId && a.DateTime == dateTime);
+            var slotStart = dateTime;
+            var slotEnd = dateTime.AddMinutes(30); // example slot length
+
+            return await _db.Appointments.AnyAsync(a => a.DoctorId == doctorId &&
+                a.DateTime < slotEnd && a.DateTime.AddMinutes(30) > slotStart);
         }
     }
 }

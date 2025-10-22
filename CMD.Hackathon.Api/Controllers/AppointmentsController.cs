@@ -1,4 +1,5 @@
 ﻿using CMD.Hackathon.Application.DTO;
+using CMD.Hackathon.Application.Exceptions;
 using CMD.Hackathon.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,31 +13,35 @@ namespace CMD.Hackathon.Api.Controllers
         private readonly IAppointmentService _service;
         public AppointmentsController(IAppointmentService service) => _service = service;
 
-        // POST /api/appointments
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] AppointmentRequestDTO dto)
         {
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            if (!ModelState.IsValid) return BadRequest(ModelState);
 
             try
             {
                 var result = await _service.ScheduleAsync(dto);
-                // Return 201 Created with Location header pointing to GET /api/appointments/{id}
                 return CreatedAtAction(nameof(GetById), new { id = result.AppointmentId }, result);
+            }
+            catch (InvalidAppointmentDateException ex)
+            {
+                return BadRequest(new { error = ex.Message });
             }
             catch (ArgumentException ex)
             {
                 return BadRequest(new { error = ex.Message });
             }
+            catch (DoctorUnavailableException ex)
+            {
+                return Conflict(new { error = ex.Message }); // 409 Conflict
+            }
             catch (Exception ex)
             {
-                // for Level 3 basic error handling
-                return StatusCode(500, new { error = ex.Message });
+                // log exception in real app
+                return StatusCode(500, new { error = "An unexpected error occurred." });
             }
         }
 
-        // GET /api/appointments
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
@@ -44,7 +49,6 @@ namespace CMD.Hackathon.Api.Controllers
             return Ok(list);
         }
 
-        // GET /api/appointments/{id}
         [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetById(Guid id)
         {

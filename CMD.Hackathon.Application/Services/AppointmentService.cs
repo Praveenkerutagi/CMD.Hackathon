@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using CMD.Hackathon.Application.DTO;
+using CMD.Hackathon.Application.Exceptions;
 using CMD.Hackathon.Application.Interfaces;
 using CMD.Hackathon.Domain.Entities;
 using System;
@@ -17,6 +18,9 @@ namespace CMD.Hackathon.Application.Services
         private readonly IClinicRepository _clinicRepo;
         private readonly IMapper _mapper;
 
+        // business constants
+        private const int MaxDaysInFuture = 60;
+
         public AppointmentService(
             IAppointmentRepository appointmentRepo,
             IDoctorRepository doctorRepo,
@@ -31,28 +35,38 @@ namespace CMD.Hackathon.Application.Services
 
         public async Task<AppointmentResponseDTO> ScheduleAsync(AppointmentRequestDTO dto)
         {
-            // Validation
-            if (dto.DateTime <= DateTime.UtcNow)
-                throw new ArgumentException("Appointment date/time must be in the future.");
+            // 1) Validate basic date/time: cannot be in past and not more than MaxDaysInFuture
+            var now = DateTime.UtcNow;
+            if (dto.DateTime <= now)
+                throw new InvalidAppointmentDateException("Appointment date/time must be in the future.");
 
+            if (dto.DateTime > now.AddDays(MaxDaysInFuture))
+                throw new InvalidAppointmentDateException($"Appointment cannot be scheduled more than {MaxDaysInFuture} days in the future.");
+
+            // 2) Validate doctor exists & active
             var doctor = await _doctorRepo.GetByIdAsync(dto.DoctorId)
                          ?? throw new ArgumentException("Doctor not found.");
             if (!doctor.IsActive) throw new ArgumentException("Doctor is not active.");
 
+            // 3) Validate clinic exists & active
             var clinic = await _clinicRepo.GetByIdAsync(dto.ClinicId)
                          ?? throw new ArgumentException("Clinic not found.");
             if (!clinic.IsActive) throw new ArgumentException("Clinic is not active.");
 
-            var overlap = await _appointmentRepo.DoctorHasOverlapAsync(dto.DoctorId, dto.DateTime);
-            if (overlap) throw new ArgumentException("Doctor already has an appointment at this time.");
+            // 4) Check doctor availability — avoid overlapping
+            //    This check is simplistic: no exact same slot allowed. You may expand to check time ranges.
+            var hasOverlap = await _appointmentRepo.DoctorHasOverlapAsync(dto.DoctorId, dto.DateTime);
+            if (hasOverlap)
+                throw new DoctorUnavailableException("Doctor has another appointment at this time.");
 
+            // 5) Create appointment entity
             var appointment = _mapper.Map<Appointment>(dto);
             appointment.Id = Guid.NewGuid();
             appointment.Age = CalculateAge(dto.DateOfBirth);
 
             await _appointmentRepo.AddAsync(appointment);
 
-            // Compose response DTO including nested doctor/clinic info
+            // 6) Build response DTO including nested doctor & clinic info
             var response = _mapper.Map<AppointmentResponseDTO>(appointment);
             response.Doctor = _mapper.Map<DoctorDTO>(doctor);
             response.Clinic = _mapper.Map<ClinicDTO>(clinic);
@@ -63,8 +77,6 @@ namespace CMD.Hackathon.Application.Services
         public async Task<List<AppointmentResponseDTO>> GetAppointmentsAsync()
         {
             var appts = await _appointmentRepo.GetAllAsync();
-
-            // load doctors and clinics to map nested info
             var doctors = (await _doctorRepo.GetAllAsync()).ToDictionary(d => d.Id, d => d);
             var clinics = (await _clinicRepo.GetAllAsync()).ToDictionary(c => c.Id, c => c);
 
@@ -82,13 +94,13 @@ namespace CMD.Hackathon.Application.Services
         public async Task<AppointmentResponseDTO?> GetByIdAsync(Guid id)
         {
             var appts = await _appointmentRepo.GetAllAsync();
-            var a = appts.FirstOrDefault(x => x.Id == id);
-            if (a == null) return null;
+            var appt = appts.FirstOrDefault(a => a.Id == id);
+            if (appt == null) return null;
 
-            var doctor = await _doctorRepo.GetByIdAsync(a.DoctorId);
-            var clinic = await _clinicRepo.GetByIdAsync(a.ClinicId);
+            var doctor = await _doctorRepo.GetByIdAsync(appt.DoctorId);
+            var clinic = await _clinicRepo.GetByIdAsync(appt.ClinicId);
 
-            var dto = _mapper.Map<AppointmentResponseDTO>(a);
+            var dto = _mapper.Map<AppointmentResponseDTO>(appt);
             if (doctor != null) dto.Doctor = _mapper.Map<DoctorDTO>(doctor);
             if (clinic != null) dto.Clinic = _mapper.Map<ClinicDTO>(clinic);
             return dto;

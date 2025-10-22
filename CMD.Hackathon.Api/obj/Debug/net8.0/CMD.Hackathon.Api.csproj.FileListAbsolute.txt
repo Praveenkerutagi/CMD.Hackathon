@@ -314,9 +314,9 @@ C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\CMD.Hackathon\CMD.
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\CMD.Hackathon\CMD.Hackathon.Api\obj\Debug\net8.0\CMD.Hackathon.Api.pdb
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\CMD.Hackathon\CMD.Hackathon.Api\obj\Debug\net8.0\CMD.Hackathon.Api.genruntimeconfig.cache
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\CMD.Hackathon\CMD.Hackathon.Api\obj\Debug\net8.0\ref\CMD.Hackathon.Api.dll
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Api\bin\Debug\net8.0\CMD.Hackathon.Api.staticwebassets.endpoints.json
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Api\bin\Debug\net8.0\appsettings.Development.json
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Api\bin\Debug\net8.0\appsettings.json
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Api\bin\Debug\net8.0\CMD.Hackathon.Api.staticwebassets.endpoints.json
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Api\bin\Debug\net8.0\CMD.Hackathon.Api.exe
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Api\bin\Debug\net8.0\CMD.Hackathon.Api.deps.json
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Api\bin\Debug\net8.0\CMD.Hackathon.Api.runtimeconfig.json
