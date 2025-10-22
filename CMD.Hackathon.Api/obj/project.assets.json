@@ -1880,8 +1880,10 @@
           "AutoMapper": "12.0.1",
           "CMD.Hackathon.Application": "1.0.0",
           "CMD.Hackathon.Domain": "1.0.0",
+          "Microsoft.Data.SqlClient": "5.1.1",
           "Microsoft.EntityFrameworkCore": "8.0.0",
-          "Microsoft.EntityFrameworkCore.InMemory": "8.0.0"
+          "Microsoft.EntityFrameworkCore.InMemory": "8.0.0",
+          "Microsoft.Extensions.Configuration.Abstractions": "8.0.0"
         },
         "compile": {
           "bin/placeholder/CMD.Hackathon.Infrastructure.dll": {}

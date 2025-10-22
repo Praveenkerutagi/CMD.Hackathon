@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CMD.Hackathon.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c712a7a3f5a85da1ebd93efcca177c8dd06fe736")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2f1ab98b96ce4d2baeefcac3fca507df8191d5ed")]
 [assembly: System.Reflection.AssemblyProductAttribute("CMD.Hackathon.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CMD.Hackathon.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

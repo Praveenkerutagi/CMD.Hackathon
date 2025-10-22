@@ -4,6 +4,7 @@ using CMD.Hackathon.Application.Mapping;
 using CMD.Hackathon.Application.Services;
 using CMD.Hackathon.Infrastructure.Persistence;
 using CMD.Hackathon.Infrastructure.Repositories;
+using CMD.Hackathon.Infrastructure.Repositories.EFCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Serilog;
@@ -37,6 +38,7 @@ namespace CMD.Hackathon.Api
             // Services (Application)
             builder.Services.AddScoped<IAppointmentService, AppointmentService>();
 
+            
             var app = builder.Build();
 
             // ensure DB seeded by forcing context creation

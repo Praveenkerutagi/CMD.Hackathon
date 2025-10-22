@@ -32,21 +32,3 @@ C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\CMD.Hackathon\CMD.
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\CMD.Hackathon\CMD.Hackathon.Infrastructure\obj\Debug\net8.0\refint\CMD.Hackathon.Infrastructure.dll
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\CMD.Hackathon\CMD.Hackathon.Infrastructure\obj\Debug\net8.0\CMD.Hackathon.Infrastructure.pdb
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\CMD.Hackathon\CMD.Hackathon.Infrastructure\obj\Debug\net8.0\ref\CMD.Hackathon.Infrastructure.dll
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\bin\Debug\net8.0\CMD.Hackathon.Infrastructure.deps.json
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\bin\Debug\net8.0\CMD.Hackathon.Infrastructure.dll
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\bin\Debug\net8.0\CMD.Hackathon.Infrastructure.pdb
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\bin\Debug\net8.0\CMD.Hackathon.Application.dll
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\bin\Debug\net8.0\CMD.Hackathon.Domain.dll
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\bin\Debug\net8.0\CMD.Hackathon.Application.pdb
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\bin\Debug\net8.0\CMD.Hackathon.Domain.pdb
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\obj\Debug\net8.0\CMD.Hackathon.Infrastructure.csproj.AssemblyReference.cache
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\obj\Debug\net8.0\CMD.Hackathon.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\obj\Debug\net8.0\CMD.Hackathon.Infrastructure.AssemblyInfoInputs.cache
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\obj\Debug\net8.0\CMD.Hackathon.Infrastructure.AssemblyInfo.cs
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\obj\Debug\net8.0\CMD.Hackathon.Infrastructure.csproj.CoreCompileInputs.cache
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\obj\Debug\net8.0\CMD.Hackathon.Infrastructure.sourcelink.json
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\obj\Debug\net8.0\CMD.Hack.D2317A0C.Up2Date
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\obj\Debug\net8.0\CMD.Hackathon.Infrastructure.dll
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\obj\Debug\net8.0\refint\CMD.Hackathon.Infrastructure.dll
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\obj\Debug\net8.0\CMD.Hackathon.Infrastructure.pdb
-C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Infrastructure\obj\Debug\net8.0\ref\CMD.Hackathon.Infrastructure.dll

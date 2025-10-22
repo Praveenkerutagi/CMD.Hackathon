@@ -11,6 +11,7 @@ namespace CMD.Hackathon.Application.Interfaces
     {
         Task AddAsync(Appointment appointment);
         Task<List<Appointment>> GetAllAsync();
+        Task<Appointment?> GetByIdAsync(Guid id);
         Task<bool> DoctorHasOverlapAsync(Guid doctorId, DateTime dateTime);
     }
 }

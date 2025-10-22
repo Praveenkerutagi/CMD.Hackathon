@@ -35,5 +35,10 @@ namespace CMD.Hackathon.Infrastructure.Repositories
             return await _db.Appointments.AnyAsync(a => a.DoctorId == doctorId &&
                 a.DateTime < slotEnd && a.DateTime.AddMinutes(30) > slotStart);
         }
+
+        public Task<Appointment?> GetByIdAsync(Guid id)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
