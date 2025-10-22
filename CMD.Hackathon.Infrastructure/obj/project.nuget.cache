@@ -1,9 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "8k/6iSrWeOc=",
+  "dgSpecHash": "Vl0kx335JSw=",
   "success": true,
   "projectFilePath": "C:\\Users\\Praveen.Kumar\\OneDrive - Consilio\\Documents\\Projects\\CMD.Hackathon\\CMD.Hackathon.Infrastructure\\CMD.Hackathon.Infrastructure.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\Praveen.Kumar\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
+    "C:\\Users\\Praveen.Kumar\\.nuget\\packages\\microsoft.csharp\\4.7.0\\microsoft.csharp.4.7.0.nupkg.sha512",
     "C:\\Users\\Praveen.Kumar\\.nuget\\packages\\microsoft.entityframeworkcore\\8.0.0\\microsoft.entityframeworkcore.8.0.0.nupkg.sha512",
     "C:\\Users\\Praveen.Kumar\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\8.0.0\\microsoft.entityframeworkcore.abstractions.8.0.0.nupkg.sha512",
     "C:\\Users\\Praveen.Kumar\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\8.0.0\\microsoft.entityframeworkcore.analyzers.8.0.0.nupkg.sha512",

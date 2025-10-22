@@ -59,7 +59,7 @@
           "dependencies": {
             "AutoMapper": {
               "target": "Package",
-              "version": "[15.0.1, )"
+              "version": "[12.0.1, )"
             },
             "AutoMapper.Extensions.Microsoft.DependencyInjection": {
               "target": "Package",
@@ -163,7 +163,7 @@
           "dependencies": {
             "AutoMapper": {
               "target": "Package",
-              "version": "[15.0.1, )"
+              "version": "[12.0.1, )"
             }
           },
           "imports": [
@@ -279,6 +279,9 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
+              "C:\\Users\\Praveen.Kumar\\OneDrive - Consilio\\Documents\\Projects\\CMD.Hackathon\\CMD.Hackathon.Application\\CMD.Hackathon.Application.csproj": {
+                "projectPath": "C:\\Users\\Praveen.Kumar\\OneDrive - Consilio\\Documents\\Projects\\CMD.Hackathon\\CMD.Hackathon.Application\\CMD.Hackathon.Application.csproj"
+              },
               "C:\\Users\\Praveen.Kumar\\OneDrive - Consilio\\Documents\\Projects\\CMD.Hackathon\\CMD.Hackathon.Domain\\CMD.Hackathon.Domain.csproj": {
                 "projectPath": "C:\\Users\\Praveen.Kumar\\OneDrive - Consilio\\Documents\\Projects\\CMD.Hackathon\\CMD.Hackathon.Domain\\CMD.Hackathon.Domain.csproj"
               }
@@ -301,6 +304,10 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "AutoMapper": {
+              "target": "Package",
+              "version": "[12.0.1, )"
+            },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
               "version": "[8.0.0, )"

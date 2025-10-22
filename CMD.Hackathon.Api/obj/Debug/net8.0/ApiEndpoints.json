@@ -1,8 +1,24 @@
 [
   {
     "ContainingType": "CMD.Hackathon.Api.Controllers.AppointmentController",
-    "Method": "Ping",
-    "RelativePath": "api/Appointment/ping",
+    "Method": "Create",
+    "RelativePath": "api/Appointment",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "CMD.Hackathon.Application.DTO.AppointmentRequestDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CMD.Hackathon.Api.Controllers.AppointmentController",
+    "Method": "GetAll",
+    "RelativePath": "api/Appointment",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,

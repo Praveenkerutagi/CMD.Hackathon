@@ -1,9 +1,11 @@
 ﻿
 using CMD.Hackathon.Application.Interfaces;
+using CMD.Hackathon.Application.Mapping;
 using CMD.Hackathon.Application.Services;
 using CMD.Hackathon.Infrastructure.Persistence;
 using CMD.Hackathon.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Serilog;
 
 namespace CMD.Hackathon.Api
@@ -19,13 +21,31 @@ namespace CMD.Hackathon.Api
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
-            // custom DI
-            builder.Services.AddScoped<IAppointmentService, AppointmentService>();
+            // AutoMapper
+            builder.Services.AddAutoMapper(typeof(MappingProfile).Assembly);
+            // mapping profile lives in Application project
+
+            // DbContext - InMemory for Level 2 quick run
+            builder.Services.AddDbContext<ApplicationDbContext>(options =>
+                options.UseInMemoryDatabase("CMDHackathonDB"));
+
+            // Repositories (Infrastructure)
             builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
+            builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
+            builder.Services.AddScoped<IClinicRepository, ClinicRepository>();
+
+            // Services (Application)
+            builder.Services.AddScoped<IAppointmentService, AppointmentService>();
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
+            // ensure DB seeded by forcing context creation
+            using (var scope = app.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+                db.Database.EnsureCreated(); // for InMemory this triggers OnModelCreating
+            }
+
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
@@ -35,7 +55,6 @@ namespace CMD.Hackathon.Api
             app.UseHttpsRedirection();
             app.UseAuthorization();
             app.MapControllers();
-
             app.Run();
         }
     }

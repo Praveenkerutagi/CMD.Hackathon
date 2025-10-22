@@ -1,4 +1,8 @@
-﻿using System;
+﻿using CMD.Hackathon.Application.Interfaces;
+using CMD.Hackathon.Domain.Entities;
+using CMD.Hackathon.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,6 +12,25 @@ namespace CMD.Hackathon.Infrastructure.Repositories
 {
     public class AppointmentRepository : IAppointmentRepository
     {
-        
+        private readonly ApplicationDbContext _db;
+        public AppointmentRepository(ApplicationDbContext db) => _db = db;
+
+        public async Task AddAsync(Appointment appointment)
+        {
+            _db.Appointments.Add(appointment);
+            await _db.SaveChangesAsync();
+        }
+
+        public async Task<List<Appointment>> GetAllAsync()
+        {
+            return await _db.Appointments.AsNoTracking().ToListAsync();
+        }
+
+        public async Task<bool> DoctorHasOverlapAsync(Guid doctorId, DateTime dateTime)
+        {
+            // very simple overlap check: same doctor same exact datetime
+            return await _db.Appointments
+                .AnyAsync(a => a.DoctorId == doctorId && a.DateTime == dateTime);
+        }
     }
 }
