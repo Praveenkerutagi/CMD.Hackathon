@@ -30,3 +30,19 @@ C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\CMD.Hackathon\CMD.
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\CMD.Hackathon\CMD.Hackathon.Application\obj\Debug\net8.0\refint\CMD.Hackathon.Application.dll
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\CMD.Hackathon\CMD.Hackathon.Application\obj\Debug\net8.0\CMD.Hackathon.Application.pdb
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\CMD.Hackathon\CMD.Hackathon.Application\obj\Debug\net8.0\ref\CMD.Hackathon.Application.dll
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Application\bin\Debug\net8.0\CMD.Hackathon.Application.deps.json
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Application\bin\Debug\net8.0\CMD.Hackathon.Application.dll
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Application\bin\Debug\net8.0\CMD.Hackathon.Application.pdb
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Application\bin\Debug\net8.0\CMD.Hackathon.Domain.dll
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Application\bin\Debug\net8.0\CMD.Hackathon.Domain.pdb
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Application\obj\Debug\net8.0\CMD.Hackathon.Application.csproj.AssemblyReference.cache
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Application\obj\Debug\net8.0\CMD.Hackathon.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Application\obj\Debug\net8.0\CMD.Hackathon.Application.AssemblyInfoInputs.cache
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Application\obj\Debug\net8.0\CMD.Hackathon.Application.AssemblyInfo.cs
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Application\obj\Debug\net8.0\CMD.Hackathon.Application.csproj.CoreCompileInputs.cache
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Application\obj\Debug\net8.0\CMD.Hackathon.Application.sourcelink.json
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Application\obj\Debug\net8.0\CMD.Hack.50E1281B.Up2Date
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Application\obj\Debug\net8.0\CMD.Hackathon.Application.dll
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Application\obj\Debug\net8.0\refint\CMD.Hackathon.Application.dll
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Application\obj\Debug\net8.0\CMD.Hackathon.Application.pdb
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Application\obj\Debug\net8.0\ref\CMD.Hackathon.Application.dll

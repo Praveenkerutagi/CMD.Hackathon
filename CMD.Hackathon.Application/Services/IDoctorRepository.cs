@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace CMD.Hackathon.Application.Interfaces
+namespace CMD.Hackathon.Application.Services
 {
     public interface IDoctorRepository
     {

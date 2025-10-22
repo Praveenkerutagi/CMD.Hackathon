@@ -118,8 +118,7 @@
           "dateTime",
           "doctorId",
           "gender",
-          "patientName",
-          "reason"
+          "patientName"
         ],
         "type": "object",
         "properties": {
@@ -147,21 +146,19 @@
             "format": "date-time"
           },
           "reason": {
-            "maxLength": 500,
-            "minLength": 0,
-            "type": "string"
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
       },
       "Gender": {
         "enum": [
-          0,
-          1,
-          2
+          "Male",
+          "Female",
+          "Other"
         ],
-        "type": "integer",
-        "format": "int32"
+        "type": "string"
       },
       "WeatherForecast": {
         "type": "object",

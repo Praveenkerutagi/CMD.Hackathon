@@ -1,6 +1,6 @@
-﻿using CMD.Hackathon.Application.Interfaces;
+﻿using CMD.Hackathon.Application.Services;
 using CMD.Hackathon.Domain.Entities;
-using CMD.Hackathon.Infrastructure.Persistence;
+using CMD.Hackathon.Infrastructure.Database;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -36,9 +36,11 @@ namespace CMD.Hackathon.Infrastructure.Repositories
                 a.DateTime < slotEnd && a.DateTime.AddMinutes(30) > slotStart);
         }
 
-        public Task<Appointment?> GetByIdAsync(Guid id)
+        public async Task<Appointment?> GetByIdAsync(Guid id)
         {
-            throw new NotImplementedException();
+            return await _db.Appointments
+                            .AsNoTracking()
+                            .FirstOrDefaultAsync(a => a.Id == id);
         }
     }
 }

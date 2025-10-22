@@ -1,6 +1,6 @@
-﻿using CMD.Hackathon.Application.Interfaces;
+﻿using CMD.Hackathon.Application.Services;
 using CMD.Hackathon.Domain.Entities;
-using CMD.Hackathon.Infrastructure.Persistence;
+using CMD.Hackathon.Infrastructure.Database;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;

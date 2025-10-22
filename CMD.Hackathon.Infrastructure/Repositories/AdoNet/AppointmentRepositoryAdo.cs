@@ -1,5 +1,4 @@
-﻿using CMD.Hackathon.Application.Interfaces;
-using CMD.Hackathon.Domain.Entities;
+﻿using CMD.Hackathon.Domain.Entities;
 using CMD.Hackathon.Infrastructure.Database;
 using Microsoft.Data.SqlClient;
 using System;
@@ -10,6 +9,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using CMD.Hackathon.Application.Services;
 
 namespace CMD.Hackathon.Infrastructure.Repositories.AdoNet
 {
@@ -91,9 +91,30 @@ namespace CMD.Hackathon.Infrastructure.Repositories.AdoNet
             return appointments;
         }
 
-        public Task<Appointment?> GetByIdAsync(Guid id)
+        public async Task<Appointment?> GetByIdAsync(Guid id)
         {
-            throw new NotImplementedException();
+            const string query = "SELECT * FROM Appointments WHERE Id = @Id";
+
+            using var conn = new SqlConnection(_connectionString);
+            using var cmd = new SqlCommand(query, conn);
+            cmd.Parameters.AddWithValue("@Id", id);
+
+            await conn.OpenAsync();
+            using var reader = await cmd.ExecuteReaderAsync();
+
+            if (!reader.Read()) return null;
+
+            return new Appointment
+            {
+                Id = reader.GetGuid(reader.GetOrdinal("Id")),
+                PatientName = reader.GetString(reader.GetOrdinal("PatientName")),
+                DoctorId = reader.GetGuid(reader.GetOrdinal("DoctorId")),
+                ClinicId = reader.GetGuid(reader.GetOrdinal("ClinicId")),
+                DateOfBirth = reader.GetDateTime(reader.GetOrdinal("DateOfBirth")),
+                DateTime = reader.GetDateTime(reader.GetOrdinal("DateTime")),
+                Reason = reader.GetString(reader.GetOrdinal("Reason"))
+                // Map other fields as needed
+            };
         }
     }
 }

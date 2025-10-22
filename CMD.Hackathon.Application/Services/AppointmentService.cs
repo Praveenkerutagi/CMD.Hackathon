@@ -1,8 +1,9 @@
 ﻿using AutoMapper;
 using CMD.Hackathon.Application.DTO;
 using CMD.Hackathon.Application.Exceptions;
-using CMD.Hackathon.Application.Interfaces;
+using CMD.Hackathon.Application.Validation;
 using CMD.Hackathon.Domain.Entities;
+using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,97 +14,109 @@ namespace CMD.Hackathon.Application.Services
 {
     public class AppointmentService : IAppointmentService
     {
+        #region Properties
         private readonly IAppointmentRepository _appointmentRepo;
-        private readonly IDoctorRepository _doctorRepo;
-        private readonly IClinicRepository _clinicRepo;
         private readonly IMapper _mapper;
+        private readonly AppointmentValidator _validator;
+        private readonly ILogger<AppointmentService> _logger;
+        #endregion
 
-        // business constants
-        private const int MaxDaysInFuture = 60;
-
+        #region Constructor
         public AppointmentService(
             IAppointmentRepository appointmentRepo,
             IDoctorRepository doctorRepo,
             IClinicRepository clinicRepo,
-            IMapper mapper)
+            IMapper mapper,
+            ILogger<AppointmentService> logger)
         {
             _appointmentRepo = appointmentRepo;
-            _doctorRepo = doctorRepo;
-            _clinicRepo = clinicRepo;
             _mapper = mapper;
+            _logger = logger;
+            _validator = new AppointmentValidator(doctorRepo, clinicRepo, appointmentRepo);
         }
+        #endregion
 
+        #region Public Methods
         public async Task<AppointmentResponseDTO> ScheduleAsync(AppointmentRequestDTO dto)
         {
-            // 1) Validate basic date/time: cannot be in past and not more than MaxDaysInFuture
-            var now = DateTime.UtcNow;
-            if (dto.DateTime <= now)
-                throw new InvalidAppointmentDateException("Appointment date/time must be in the future.");
+            _logger.LogInformation("Starting appointment scheduling for patient: {Name}", dto.PatientName);
 
-            if (dto.DateTime > now.AddDays(MaxDaysInFuture))
-                throw new InvalidAppointmentDateException($"Appointment cannot be scheduled more than {MaxDaysInFuture} days in the future.");
+            try
+            {
+                await _validator.ValidateAsync(dto);
+                _logger.LogInformation("Validation passed for DoctorId: {DoctorId}", dto.DoctorId);
 
-            // 2) Validate doctor exists & active
-            var doctor = await _doctorRepo.GetByIdAsync(dto.DoctorId)
-                         ?? throw new ArgumentException("Doctor not found.");
-            if (!doctor.IsActive) throw new ArgumentException("Doctor is not active.");
+                var appointment = CreateAppointmentEntity(dto);
+                await _appointmentRepo.AddAsync(appointment);
 
-            // 3) Validate clinic exists & active
-            var clinic = await _clinicRepo.GetByIdAsync(dto.ClinicId)
-                         ?? throw new ArgumentException("Clinic not found.");
-            if (!clinic.IsActive) throw new ArgumentException("Clinic is not active.");
-
-            // 4) Check doctor availability — avoid overlapping
-            //    This check is simplistic: no exact same slot allowed. You may expand to check time ranges.
-            var hasOverlap = await _appointmentRepo.DoctorHasOverlapAsync(dto.DoctorId, dto.DateTime);
-            if (hasOverlap)
-                throw new DoctorUnavailableException("Doctor has another appointment at this time.");
-
-            // 5) Create appointment entity
-            var appointment = _mapper.Map<Appointment>(dto);
-            appointment.Id = Guid.NewGuid();
-            appointment.Age = CalculateAge(dto.DateOfBirth);
-
-            await _appointmentRepo.AddAsync(appointment);
-
-            // 6) Build response DTO including nested doctor & clinic info
-            var response = _mapper.Map<AppointmentResponseDTO>(appointment);
-            response.Doctor = _mapper.Map<DoctorDTO>(doctor);
-            response.Clinic = _mapper.Map<ClinicDTO>(clinic);
-
-            return response;
+                _logger.LogInformation("Appointment created successfully: {AppointmentId}", appointment.Id);
+                return await BuildAppointmentResponseAsync(appointment);
+            }
+            catch (DoctorUnavailableException ex)
+            {
+                _logger.LogWarning("Doctor unavailable: {Message}", ex.Message);
+                throw;
+            }
+            catch (InvalidAppointmentDateException ex)
+            {
+                _logger.LogWarning("Invalid appointment date: {Message}", ex.Message);
+                throw;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Unexpected error occurred while scheduling appointment for {Name}", dto.PatientName);
+                throw;
+            }
         }
 
         public async Task<List<AppointmentResponseDTO>> GetAppointmentsAsync()
         {
-            var appts = await _appointmentRepo.GetAllAsync();
-            var doctors = (await _doctorRepo.GetAllAsync()).ToDictionary(d => d.Id, d => d);
-            var clinics = (await _clinicRepo.GetAllAsync()).ToDictionary(c => c.Id, c => c);
+            _logger.LogInformation("Fetching all appointments.");
+            var appointments = await _appointmentRepo.GetAllAsync();
 
-            var results = appts.Select(a =>
+            var results = new List<AppointmentResponseDTO>();
+            foreach (var appointment in appointments)
             {
-                var dto = _mapper.Map<AppointmentResponseDTO>(a);
-                if (doctors.TryGetValue(a.DoctorId, out var dr)) dto.Doctor = _mapper.Map<DoctorDTO>(dr);
-                if (clinics.TryGetValue(a.ClinicId, out var cl)) dto.Clinic = _mapper.Map<ClinicDTO>(cl);
-                return dto;
-            }).ToList();
+                results.Add(await BuildAppointmentResponseAsync(appointment));
+            }
 
+            _logger.LogInformation("Total appointments fetched: {Count}", results.Count);
             return results;
         }
 
         public async Task<AppointmentResponseDTO?> GetByIdAsync(Guid id)
         {
-            var appts = await _appointmentRepo.GetAllAsync();
-            var appt = appts.FirstOrDefault(a => a.Id == id);
-            if (appt == null) return null;
+            _logger.LogInformation("Fetching appointment by ID: {AppointmentId}", id);
 
-            var doctor = await _doctorRepo.GetByIdAsync(appt.DoctorId);
-            var clinic = await _clinicRepo.GetByIdAsync(appt.ClinicId);
+            var appointment = await _appointmentRepo.GetByIdAsync(id);
+            if (appointment == null)
+            {
+                _logger.LogWarning("Appointment not found for ID: {AppointmentId}", id);
+                return null;
+            }
 
-            var dto = _mapper.Map<AppointmentResponseDTO>(appt);
-            if (doctor != null) dto.Doctor = _mapper.Map<DoctorDTO>(doctor);
-            if (clinic != null) dto.Clinic = _mapper.Map<ClinicDTO>(clinic);
-            return dto;
+            return await BuildAppointmentResponseAsync(appointment);
+        }
+        #endregion
+
+        #region Private Helpers
+        private Appointment CreateAppointmentEntity(AppointmentRequestDTO dto)
+        {
+            var appointment = _mapper.Map<Appointment>(dto);
+            appointment.Id = Guid.NewGuid();
+            appointment.Age = CalculateAge(dto.DateOfBirth);
+            return appointment;
+        }
+
+        private async Task<AppointmentResponseDTO> BuildAppointmentResponseAsync(Appointment appointment)
+        {
+            var doctor = await _validator._doctorRepo.GetByIdAsync(appointment.DoctorId);
+            var clinic = await _validator._clinicRepo.GetByIdAsync(appointment.ClinicId);
+
+            var response = _mapper.Map<AppointmentResponseDTO>(appointment);
+            response.Doctor = _mapper.Map<DoctorDTO>(doctor);
+            response.Clinic = _mapper.Map<ClinicDTO>(clinic);
+            return response;
         }
 
         private int CalculateAge(DateTime dob)
@@ -113,5 +126,6 @@ namespace CMD.Hackathon.Application.Services
             if (dob.Date > today.AddYears(-age)) age--;
             return age;
         }
+        #endregion
     }
 }

@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace CMD.Hackathon.Infrastructure.Persistence
+namespace CMD.Hackathon.Infrastructure.Database
 {
     public class ApplicationDbContext : DbContext
     {
@@ -20,7 +20,7 @@ namespace CMD.Hackathon.Infrastructure.Persistence
         {
             base.OnModelCreating(modelBuilder);
 
-            // --- Minimal seeded data (expand later) ---
+            // Minimal seeded data
             var clinic1 = Guid.NewGuid();
             var clinic2 = Guid.NewGuid();
 

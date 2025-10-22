@@ -1,6 +1,6 @@
 ﻿using CMD.Hackathon.Application.DTO;
 
-namespace CMD.Hackathon.Application.Interfaces
+namespace CMD.Hackathon.Application.Services
 {
     public interface IAppointmentService
     {

@@ -1,4 +1,4 @@
-﻿using CMD.Hackathon.Application.Interfaces;
+﻿using CMD.Hackathon.Application.Services;
 using CMD.Hackathon.Domain.Entities;
 using CMD.Hackathon.Infrastructure.Database;
 using Microsoft.EntityFrameworkCore;
@@ -12,9 +12,9 @@ namespace CMD.Hackathon.Infrastructure.Repositories.EFCore
 {
     public class AppointmentRepositoryEF : IAppointmentRepository
     {
-        private readonly IDbContext _context;
+        private readonly ApplicationDbContext _context;
 
-        public AppointmentRepositoryEF(IDbContext context)
+        public AppointmentRepositoryEF(ApplicationDbContext context)
         {
             _context = context;
         }
@@ -32,7 +32,9 @@ namespace CMD.Hackathon.Infrastructure.Repositories.EFCore
 
         public async Task<Appointment?> GetByIdAsync(Guid id)
         {
-            return await _context.Appointments.FindAsync(id);
+            return await _context.Appointments
+                            .AsNoTracking()
+                            .FirstOrDefaultAsync(a => a.Id == id);
         }
 
         public async Task<bool> DoctorHasOverlapAsync(Guid doctorId, DateTime dateTime)

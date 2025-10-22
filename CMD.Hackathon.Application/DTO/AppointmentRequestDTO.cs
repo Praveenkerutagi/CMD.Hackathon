@@ -12,7 +12,7 @@ namespace CMD.Hackathon.Application.DTO
     public class AppointmentRequestDTO
     {
         [Required]
-        public string PatientName { get; set; } = null!;
+        public string PatientName { get; set; }
 
         [Required]
         public Gender Gender { get; set; }
@@ -27,11 +27,8 @@ namespace CMD.Hackathon.Application.DTO
         public Guid ClinicId { get; set; }
 
         [Required]
-        [FutureDate(60)]   // optional attribute — still validate in service
         public DateTime DateTime { get; set; }
 
-        [Required]
-        [StringLength(500)]
-        public string Reason { get; set; } = null!;
+        public string Reason { get; set; }
     }
 }

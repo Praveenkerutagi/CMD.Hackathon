@@ -472,3 +472,5 @@ C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hac
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Api\obj\Debug\net8.0\CMD.Hackathon.Api.pdb
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Api\obj\Debug\net8.0\CMD.Hackathon.Api.genruntimeconfig.cache
 C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Api\obj\Debug\net8.0\ref\CMD.Hackathon.Api.dll
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Api\bin\Debug\net8.0\Serilog.Enrichers.Environment.dll
+C:\Users\Praveen.Kumar\OneDrive - Consilio\Documents\Projects\New folder\CMD.Hackathon\CMD.Hackathon.Api\bin\Debug\net8.0\Serilog.Enrichers.Thread.dll
